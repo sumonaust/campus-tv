@@ -1,0 +1,193 @@
+@import url('https://fonts.maateen.me/solaiman-lipi/font.css');
+@import 'tailwindcss';
+
+/*
+  Tailwind v4 class-based dark mode.
+  Applies dark: variants whenever a .dark class exists on any ancestor.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Theme tokens ────────────────────────────────────────────────────────────
+   Light values live in :root (default).
+   Dark overrides live in .dark — only applied after user toggles.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 4%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 240 5% 65%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 46%;
+  --primary: 240 6% 10%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 5% 96%;
+  --secondary-foreground: 240 6% 10%;
+  --accent: 240 5% 96%;
+  --accent-foreground: 240 6% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+}
+
+.dark {
+  --background: 240 6% 10%;
+  --foreground: 0 0% 98%;
+  --card: 240 6% 14%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 6% 14%;
+  --popover-foreground: 0 0% 98%;
+  --border: 240 4% 22%;
+  --input: 240 4% 22%;
+  --ring: 240 5% 50%;
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 70%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 6% 10%;
+  --secondary: 240 4% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 4% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 98%;
+}
+
+/* ── Map CSS variables → Tailwind utility classes (v4 @theme inline) ────── */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+}
+
+/* ── Base styles ─────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    font-family: 'SolaimanLipi', sans-serif;
+  }
+  body {
+    font-family: 'SolaimanLipi', sans-serif;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* ── Brand color utilities (keep for logo/accent use) ────────────────────── */
+@layer utilities {
+  .bg-brandRed {
+    background-color: #ed1c24;
+  }
+  .text-brandRed {
+    color: #ed1c24;
+  }
+  .border-brandRed {
+    border-color: #ed1c24;
+  }
+  .bg-brandBlack {
+    background-color: #1a1a1a;
+  }
+  .text-brandBlack {
+    color: #1a1a1a;
+  }
+  .hover\:text-brandRed:hover {
+    color: #ed1c24;
+  }
+  .hover\:underline:hover {
+    text-decoration-line: underline;
+  }
+  .decoration-brandRed {
+    text-decoration-color: #ed1c24;
+  }
+
+  /* Custom scrollbar for video sidebar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(237, 28, 36, 0.3);
+    border-radius: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(237, 28, 36, 0.5);
+  }
+  /* Firefox scrollbar styling */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(237, 28, 36, 0.3) transparent;
+  }
+}
+
+/* নিউজ টিকারের এনিমেশনটি আগের মতোই থাকবে */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll-left var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ── Rich-text content — editor (admin) and article display ─────────────── */
+.bn-editor-area:empty::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+  display: block;
+}
+.bn-editor-area blockquote,
+.article-body blockquote {
+  border-left: 3px solid #ed1c24;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+.bn-editor-area ul,
+.article-body ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.bn-editor-area ol,
+.article-body ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.bn-editor-area a,
+.article-body a {
+  color: #ed1c24;
+  text-decoration: underline;
+}
+.article-body p {
+  margin-bottom: 0.75rem;
+}
